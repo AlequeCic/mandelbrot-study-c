@@ -48,14 +48,23 @@ int main(int argc, char** argv) {
         return 1;
     }
 
-    if (!write_output(escape_time_array, pixel_count, output_file)) {
+    //medindo tempo de escrita  em disco
+    struct timespec w_start, w_end;
+    timespec_get(&w_start, TIME_UTC);
+    int written = write_output(escape_time_array, pixel_count, output_file);
+    timespec_get(&w_end, TIME_UTC);
+
+    if (!written) {
         free(escape_time_array);
         return 1;
     }
 
+    double write_s = (w_end.tv_sec - w_start.tv_sec) + (w_end.tv_nsec - w_start.tv_nsec) / 1e9;
+
     printf("Kernel: %.6f s\n", kernel_ms / 1000.0f);
     printf("Copia D2H: %.6f s\n", copy_ms / 1000.0f);
     printf("Total: %.6f s\n", (kernel_ms + copy_ms) / 1000.0f);
+    printf("Escrita: %.6f s\n", write_s);
 
     free(escape_time_array);
     return 0;

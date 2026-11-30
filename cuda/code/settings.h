@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-#include <math.h>
+#include <time.h>
 #include <cuda_runtime.h>
 
 static_assert(sizeof(int32_t) == 4, "The canonical output requires 32-bit integers.");
