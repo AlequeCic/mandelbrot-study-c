@@ -1,3 +1,5 @@
+[Benchmark da Etapa 3 — CUDA](cuda/README.md)
+
 # Nota de Transparência sobre o Uso de IA: Declaro que este projeto contou com o auxílio das
 
 # ferramentas de IA Claude Sonnet 5, Chatgpt, Gemini 3.1 Pro, Gemini 3.8 Flash exclusivamente

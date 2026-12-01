@@ -5,7 +5,6 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-#include <time.h>
 #include <cuda_runtime.h>
 
 static_assert(sizeof(int32_t) == 4, "The canonical output requires 32-bit integers.");
@@ -47,9 +46,21 @@ int array_alloc(int32_t** array, int rows, int columns);
 int read_output(int32_t* array, size_t count, const char* file_name);
 int write_output(const int32_t* array, size_t count, const char* file_name);
 
-// Funcoes do Mandelbrot (mandelbrot.cu)
-int calc_mandelbrot_cuda(int32_t* array, int size, int is_horse, int strategy,
-                         int block_x, int block_y,
-                         float* kernel_ms, float* copy_ms);
+struct BenchmarkOptions {
+    const char* case_name;
+    const char* strategy_name;
+    const char* output_file;
+    int strategy;
+    int size;
+    int block_x;
+    int block_y;
+    int warmup;
+    int repetitions;
+    int workers;
+    bool measure_fbc;
+};
+
+bool print_cuda_device_info();
+bool run_mandelbrot_cuda(const BenchmarkOptions& options);
 
 #endif

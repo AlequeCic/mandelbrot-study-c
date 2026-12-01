@@ -6,7 +6,6 @@
 #include <stdio.h>
 #include <string.h>
 #include <math.h>
-#include <mpi.h>
 
 _Static_assert(sizeof(int32_t) == 4, "The canonical output requires 32-bit integers.");
 
